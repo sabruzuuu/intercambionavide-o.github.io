@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intercambio navideño</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#141414,#ececec);--mute:light-dark(#707070,#9a9a9a);--line:light-dark(#dcdcdc,#2e2e2e);--field:light-dark(#ffffff,#161616);--btn:light-dark(#141414,#ececec);--btnink:light-dark(#ffffff,#0e0e0e);--err:light-dark(#b42318,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:400px;margin:0 auto;padding:40px 20px;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:28px}
+header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px;font-size:14px}
+header b{font-weight:600}
+header span{color:var(--mute)}
+</style>
+<main>
+  <header><b>Intercambio navideño</b><span>2026</span></header>
+
+  <style>
+  .stage{padding-top:8%;transition:padding-top .9s cubic-bezier(.2,.8,.2,1) .45s}
+  body.opened .stage{padding-top:44%}
+  .env{position:relative;width:100%;aspect-ratio:8/5}
+  .env>*{position:absolute;inset:0}
+  .back{background:#5f171b;border-radius:6px}
+  .card{inset:5% 5% 4%;background:#fff;color:#141414;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 10px 28px rgba(0,0,0,.10);padding:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:2px;transition:transform .9s cubic-bezier(.2,.8,.2,1) .5s;z-index:1}
+  .card .lbl{margin:0 0 4px;font-size:13px;color:#707070}
+  .card h1{margin:0;font-size:clamp(30px,9vw,40px);font-weight:600;letter-spacing:-.025em;line-height:1.05;overflow-wrap:anywhere}
+  .card .sub{margin:4px 0 0;font-size:14px;color:#707070}
+  .front{background:#7a1e23;clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);border-radius:6px;z-index:2}
+  .flap{background:#86232a;clip-path:polygon(0 0,100% 0,50% 56%);transform-origin:top;border-radius:6px 6px 0 0;transition:transform .55s ease,opacity .15s,z-index 0s .28s;z-index:3}
+  .seal{inset:auto;left:50%;top:56%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#5f171b;box-shadow:inset 0 0 0 4px #86232a,inset 0 0 0 5px rgba(255,255,255,.18);z-index:4;transition:opacity .25s}
+  .env.open .flap{transform:rotateX(180deg);opacity:0;z-index:0;transition:transform .55s ease,opacity .2s .4s,z-index 0s .28s}
+  .env.open .seal{opacity:0}
+  .env.open .card{transform:translateY(-60%)}
+  .env.shake{animation:shake .4s}
+  @keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+  </style>
+  <div class="stage">
+    <div class="env" id="env">
+      <div class="back"></div>
+      <div class="card" aria-live="polite">
+        <p class="lbl">Te tocó regalarle a</p>
+        <h1 id="who"></h1>
+        <p class="sub" id="sub"></p>
+      </div>
+      <div class="front"></div>
+      <div class="flap"></div>
+      <div class="seal"></div>
+    </div>
+  </div>
+
+  <style>
+  form,.after{display:flex;flex-direction:column;gap:10px}
+  form p,.after p{margin:0}
+  label{font-size:15px;font-weight:500}
+  input{font:500 18px/1 Geist,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;width:100%;height:52px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);transition:border-color .15s}
+  input::placeholder{color:var(--mute);opacity:.6}
+  input:focus{outline:none;border-color:var(--ink)}
+  button{font:500 16px/1 Geist,system-ui,sans-serif;height:52px;border:0;border-radius:8px;background:var(--btn);color:var(--btnink);cursor:pointer;margin-top:4px}
+  button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  button:disabled{opacity:.6;cursor:wait}
+  .note{font-size:13px;color:var(--mute)}
+  .err{min-height:1.5em;font-size:14px;color:var(--err)}
+  .after{display:none;text-align:center}
+  .after .big{font-weight:500}
+  .link{background:none;color:var(--mute);height:44px;text-decoration:underline;text-underline-offset:3px}
+  body.opened form{display:none}
+  body.opened .after{display:flex}
+  </style>
+  <form id="form" autocomplete="off">
+    <label for="code">Para abrir tu sobre, introduce la contraseña que te mandó Bruno.</label>
+    <input id="code" type="text" autocapitalize="characters" spellcheck="false" placeholder="Contraseña" aria-describedby="note">
+    <p class="note" id="note">Esta contraseña es personal.</p>
+    <button id="go" type="submit">Abrir sobre</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+  <div class="after">
+    <p class="big">Es secreto: no se lo digas a nadie.</p>
+    <p class="note">Puedes volver a abrir tu sobre cuando quieras con la misma contraseña.</p>
+    <button class="link" id="close" type="button">Cerrar sobre</button>
+  </div>
+</main>
+
+<script>
+{
+const DATA = {"salt":"rM/nFhkc0bwsJzVDYPc5PA==","iter":250000,"e":[{"i":"5a525645e449b169d17c9718b60e7ad5","v":"jWm2mFTxG0L1wyIV","c":"iwCRysSHjEw1CaL+6BdxQhy5iaYyjWImYQQQyjq/n9wmzgJPr7o="},{"i":"cbba91685cfc8a5df8987916797824dc","v":"XsaoPOrRfkXArOCW","c":"BmFY2D1czQBmteLf3Q2IbAs/fdIJ4ZzRv+mAApOfgxdnLDe6H77HtwnO"},{"i":"d065bcf56d684c4a659cefd26526f7ca","v":"xP7zgO0bvhDvOPg+","c":"zmPMGWlor/JO2W0jGTpO4KO8XS0UVinshBHEFrZkRMdfY9aQHKkP"},{"i":"82c0d5bdbf8bde444c8ff64fe5d7767b","v":"W8nd1q5s6co9u27M","c":"c0qQLn1d7IwZ80EnGNZQ/otw4go8p3ZS1MD48ZHdFN5eG3bQkc6bSJwT"},{"i":"7520c45d056ff5e582f8eade26710cdb","v":"JRhJ2c6wDH62EGiv","c":"QCG/jCsh/hUiD8xj7vQyBw7u/G+p1FDPyaGIic8DU+oG5iJx69Q0eBuyCEtjyWU1e+FG83n00jeeb1Mogr00v5IR"},{"i":"a14af5cf4d55e7b2813eda6dc6e21ae2","v":"5l57FhWbYIzVwDJf","c":"wlk/IBQdVLkYBOQsXQXYEaeAVc3rjgRf7QNYmLLwBHRmd/GYR702tw=="},{"i":"4e037518abfa91022608d0fb5644ac64","v":"RKWkghfx63s/2cq9","c":"ycS6oZIfmTtF+4ZLc6AgecoYCD3n0d7S5Te0WLN/nnhgSH7XbfDRz0dXprtP4IGwkJo="},{"i":"4a3d2daf210b3d954891046035b04995","v":"Hc1IxX1YRlNPgXEC","c":"VfCpsM1D3lCwaNzWSZr2sbFCAKnFEkINQ9TEujLvWg8kvHQ6FOeRB1liKyEI8vg="},{"i":"6f6b2f14a67e58a135dc144dfed4644f","v":"JXyzXVsEKqirozAr","c":"2gg0+ydelTQtI60tgujbC0mXcfkcf+Qrmi6ooFfiQ3dqnSR3ttn9IuFNbtOEWF8362hbrKChcnofTevTPeVJamgqQhN0K3JejtuMe3Vjl3ascFBYSg=="},{"i":"ae22739a99e37369e2a5936ff2366adb","v":"hb0qfOkrB0WBkAWs","c":"NRTWy8LXHiVVVqGqVvbuSH380fWuw4cdUPD0TPHvl1UNvWm/OUqGzPgq7icc"},{"i":"66096714008d1a118f56732883d07cb8","v":"3kQsG7YuYhj4b0fT","c":"ypxF6/zE39DcoQqw81sPXN+7RbSh6zrwyILsepLzsLZtfu3gLFqJv+IMi1sepfdpTmfM7IpqKAqPPk27We5t4NSO"},{"i":"3ddd351a3158b1b08d2fd4bd947aa8f6","v":"hKqdN6alNuzeRFkg","c":"8LnOLCs+MAsWLcPwY+lLCI0I3KO//qkiJksp2mztI00cIWFyOQF4vzmPyj4="},{"i":"3ffb7fd6208d2564492038557c810b2d","v":"TeLVYqRdpseb3FNP","c":"hoJm6LLGBOSB5H+j01PpZpOyJSl1ShsuPRemR84CZE1wLDmTVBzJrQ=="},{"i":"af3a2699722236435ca0004eb691e72d","v":"aT7QL76hRoX4vmBl","c":"kCCHGRmV4JplnDLpi47K6ZOowfhPo6oe+PwAXMjyvTzYkKuZGB0="},{"i":"e92aa52729881b6d2740199d162786e3","v":"Z/7LT1uIw+N5ARZS","c":"IQXWjl1s6fpeGvnuhyHfkrjMwEUOt8grv9qm5I7kAb6cDgeU7XCGlePKxAxGY8uK8zI56Ok="}]};
+const $ = id => document.getElementById(id);
+const env = $('env'), form = $('form'), input = $('code'), go = $('go'), err = $('err');
+
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const hex = b => [...b].map(x => x.toString(16).padStart(2, '0')).join('');
+
+async function openEnvelope(code) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(norm(code)), 'PBKDF2', false, ['deriveBits']);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', hash: 'SHA-256', salt: unb64(DATA.salt), iterations: DATA.iter }, base, 384));
+  const entry = DATA.e.find(e => e.i === hex(bits.slice(32)));
+  if (!entry) return null;
+  const key = await crypto.subtle.importKey('raw', bits.slice(0, 32), 'AES-GCM', false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(entry.v) }, key, unb64(entry.c));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  err.textContent = '';
+  if (!norm(input.value)) { err.textContent = 'Escribe tu contraseña.'; return; }
+  go.disabled = true; go.textContent = 'Abriendo…';
+  let res = null;
+  try { res = await openEnvelope(input.value); } catch (x) { res = null; }
+  go.disabled = false; go.textContent = 'Abrir sobre';
+  if (!res) {
+    err.textContent = 'Esa contraseña no abre ningún sobre. Revísala e inténtalo de nuevo.';
+    env.classList.remove('shake'); void env.offsetWidth; env.classList.add('shake');
+    return;
+  }
+  $('who').textContent = res.n;
+  $('sub').textContent = res.s || '';
+  input.blur();
+  document.body.classList.add('opened');
+  env.classList.add('open');
+});
+
+$('close').addEventListener('click', () => {
+  env.classList.remove('open');
+  document.body.classList.remove('opened');
+  input.value = '';
+  setTimeout(() => { $('who').textContent = ''; $('sub').textContent = ''; }, 900);
+});
+}
+</script>
+</body>
+</html>
